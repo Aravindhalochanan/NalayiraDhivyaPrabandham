@@ -1,4 +1,3 @@
-
 name: Build Divya Prabandham APK
 
 on:
@@ -17,21 +16,21 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip DivyaPrabandhamAndroidProject.zip
-          cd DivyaPrabandhamAndroid
-          echo "PROJECT_DIR=$PWD" >> $GITHUB_ENV
+          unzip -o TamilLetterFinder-Android.zip
+          cd TamilLetterFinder-Android
+          echo "PROJECT_DIR=$PWD" >> "$GITHUB_ENV"
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
 
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -43,4 +42,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: DivyaPrabandham-APK
-          path: DivyaPrabandhamAndroid/app/build/outputs/apk/debug/app-debug.apk
+          path: TamilLetterFinder-Android/app/build/outputs/apk/debug/app-debug.apk
